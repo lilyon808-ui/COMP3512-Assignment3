@@ -1,0 +1,24 @@
+{
+  "name": "assignment3",
+  "version": "1.0.0",
+  "description": "learning how to create APIs in Node",
+  "main": "server.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lilyon808-ui/COMP3512-Assignment3.git"
+  },
+  "author": "Lily On",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lilyon808-ui/COMP3512-Assignment3/issues"
+  },
+  "homepage": "https://github.com/lilyon808-ui/COMP3512-Assignment3#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
