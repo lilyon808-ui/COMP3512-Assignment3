@@ -1,5 +1,4 @@
 /* Module for handling requests/routes for galleries data */
-const { count } = require('node:console');
 const provider = require('./data-provider.js');
 const galleries = provider.galleries;
 
