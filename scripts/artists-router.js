@@ -27,7 +27,7 @@ const handleAllArtistsCountry = (app) => {
 
 /* Returns JSON for all artists from the specified country whose years are between the two provided years (case insensitive) */
 const handleAllArtistsCountryAndYears = (app) => {
-    app.get('/api/artists/year/:min/:max/:country', (req, resp) => {
+    app.get('/api/artists/year/:country/:min/:max', (req, resp) => {
         const min = Number(req.params.min);
         const max = Number(req.params.max);
         const countryToFind = req.params.country.toLowerCase();
