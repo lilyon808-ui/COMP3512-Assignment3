@@ -1,4 +1,4 @@
-/* Main server that runs the APIs */
+/* Main server that runs the APIs, registers all routers, and starts listening on the configured port 8080 */
 const express = require('express');
 const app = express();
 

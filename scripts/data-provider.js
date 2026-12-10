@@ -1,4 +1,4 @@
-/* Module to read artists, galleries, and paintings JSON files and export */
+/* Module to read artists, galleries, and paintings JSON files from the data folder and exports them */
 const path = require("path");
 const fs = require("fs");
 
