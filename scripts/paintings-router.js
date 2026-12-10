@@ -1,11 +1,9 @@
 /* Module for handling requests/routes for paintings data */
-const { match } = require('node:assert');
 const provider = require('./data-provider.js');
 const paintings = provider.paintings;
 
 /* Calling helper module that writes error message */
 const {jsonMessage} = require('./json-msg-helper.js');
-const { json } = require('body-parser');
 
 /* Returns JSON for all paintings */
 const handleAllPaintings = (app) => {
@@ -31,7 +29,7 @@ const handleSinglePainting = (app) => {
 const handleAllPaintingsGalleryID = (app) => {
     app.get('/api/painting/gallery/:id', (req, resp) => {
         const idToFind = Number(req.params.id);
-        const matches = paintings.filter(a => a.gallery.galleryId === idToFind);
+        const matches = paintings.filter(a => a.gallery.galleryID === idToFind);
         if (matches.length > 0) {
             resp.json(matches);
         } else {
@@ -58,7 +56,10 @@ const handleAllPaintingsYearOfWork = (app) => {
     app.get('/api/painting/year/:min/:max', (req, resp) => {
         const min = Number(req.params.min);
         const max = Number(req.params.max);
-        const matches = paintings.filter(a => {a.yearOfWork >= min && a.yearOfWork <= max});
+        if (min > max) {
+            resp.json(jsonMessage(`Please ensure the min value ${min} is smaller than the max value ${max}`));
+        }
+        const matches = paintings.filter(a => a.yearOfWork >= min && a.yearOfWork <= max);
         if (matches.length > 0) {
             resp.json(matches);
         } else {

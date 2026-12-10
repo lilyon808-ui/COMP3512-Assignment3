@@ -31,6 +31,9 @@ const handleAllArtistsCountryAndYears = (app) => {
         const min = Number(req.params.min);
         const max = Number(req.params.max);
         const countryToFind = req.params.country.toLowerCase();
+        if (min > max) {
+            resp.json(jsonMessage(`Please ensure the min value ${min} is smaller than the max value ${max}`));
+        }
         const matches = artists.filter(a => 
             a.Nationality.toLowerCase() === countryToFind && a.YearOfBirth >= min && a.YearOfBirth <= max
         );
